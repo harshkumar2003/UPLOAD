@@ -1,0 +1,42 @@
+version: '3.8'
+
+services:
+
+  registry-server:
+    build: ./registry-server
+    ports:
+      - "8761:8761"
+
+  auth-service:
+    build: ./auth-service
+    ports:
+      - "8081:8081"
+    depends_on:
+      - registry-server
+
+  user-service:
+    build: ./user-service
+    ports:
+      - "8082:8082"
+    depends_on:
+      - registry-server
+
+  upload-service:
+    build: ./upload-service
+    ports:
+      - "8083:8083"
+    depends_on:
+      - registry-server
+
+  api-gateway:
+    build: ./api-gateway
+    ports:
+      - "8080:8080"
+    depends_on:
+      - registry-server
+
+
+
+
+
+

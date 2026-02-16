@@ -1,0 +1,20 @@
+server:
+  port: 8083
+
+spring:
+  data:
+    mongodb:
+      uri: ${MONGO_URI}
+  application:
+    name: UPLOAD-SERVICE
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://registry-server:8761/eureka
+
+aws:
+  accessKey: ${AWS_ACCESS_KEY}
+  secretKey: ${AWS_SECRET_KEY}
+  region: ${AWS_REGION}
+  bucketName: ${AWS_BUCKET_NAME}

@@ -1,0 +1,19 @@
+server:
+  port: 8082
+
+
+spring:
+  data:
+    mongodb:
+      uri: mongodb+srv://harsh:Harsh0012@cluster0.c2no7ac.mongodb.net/userdb
+  application:
+    name: USER-SERVICE
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://registry-server:8761/eureka
+
+
+
+
